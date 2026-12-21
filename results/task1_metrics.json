@@ -1,0 +1,198 @@
+{
+  "n_images": 600,
+  "classes": [
+    "bottle",
+    "cable",
+    "leather",
+    "pill",
+    "tile",
+    "transistor"
+  ],
+  "class_counts": {
+    "bottle": 100,
+    "cable": 100,
+    "leather": 100,
+    "pill": 100,
+    "tile": 100,
+    "transistor": 100
+  },
+  "feature_dimensions": {
+    "color_hist": 512,
+    "resnet50": 2048,
+    "dinov2": 384
+  },
+  "methods": {
+    "RawPixels+KMeans": {
+      "nmi": 0.9947861495132091,
+      "ari": 0.9959865525047962,
+      "acc": 0.9983333333333333,
+      "silhouette": 0.5658475756645203,
+      "calinski_harabasz": 319.2509644838086,
+      "davies_bouldin": 1.3869539058768543
+    },
+    "ColourHist+KMeans": {
+      "nmi": 1.0,
+      "ari": 1.0,
+      "acc": 1.0,
+      "silhouette": 0.7937506351219226,
+      "calinski_harabasz": 2062.899108195578,
+      "davies_bouldin": 0.3316210395299753
+    },
+    "ResNet50+GAP+KMeans": {
+      "nmi": 1.0,
+      "ari": 1.0,
+      "acc": 1.0,
+      "silhouette": 0.7020653486251831,
+      "calinski_harabasz": 1043.6083591195538,
+      "davies_bouldin": 0.526308599500012
+    },
+    "DINOv2+L2+KMeans": {
+      "nmi": 1.0,
+      "ari": 1.0,
+      "acc": 1.0,
+      "silhouette": 0.7249282002449036,
+      "calinski_harabasz": 1262.010570408855,
+      "davies_bouldin": 0.47063569524086285
+    },
+    "DINOv2+StandardizedPCA+KMeans": {
+      "nmi": 0.8527524988399959,
+      "ari": 0.7308761377701519,
+      "acc": 0.7633333333333333,
+      "silhouette": -0.06996698677539825,
+      "calinski_harabasz": 8.892706327074551,
+      "davies_bouldin": 4.807451520828689
+    },
+    "DINOv2+L2+Ward": {
+      "nmi": 1.0,
+      "ari": 1.0,
+      "acc": 1.0,
+      "silhouette": 0.7249282002449036,
+      "calinski_harabasz": 1262.010570408855,
+      "davies_bouldin": 0.47063569524086285
+    }
+  },
+  "selected_dino_variant_by_silhouette": "DINOv2+L2+KMeans",
+  "best_overall_by_silhouette": "ColourHist+KMeans",
+  "report_method": "DINOv2+L2+KMeans",
+  "selection_rationale": "The proposed pipeline uses label-free self-supervised DINOv2 features for semantic generalisation. On this particularly separable dataset, simple colour histograms also attain perfect agreement and a higher geometric silhouette; this is reported transparently.",
+  "k_diagnostics": [
+    {
+      "k": 2,
+      "inertia": 357.4318542480469,
+      "silhouette": 0.2762726843357086
+    },
+    {
+      "k": 3,
+      "inertia": 263.4062194824219,
+      "silhouette": 0.3954097628593445
+    },
+    {
+      "k": 4,
+      "inertia": 179.43359375,
+      "silhouette": 0.5114719867706299
+    },
+    {
+      "k": 5,
+      "inertia": 109.00872802734375,
+      "silhouette": 0.6165551543235779
+    },
+    {
+      "k": 6,
+      "inertia": 39.5978889465332,
+      "silhouette": 0.7249282002449036
+    },
+    {
+      "k": 7,
+      "inertia": 37.51686096191406,
+      "silhouette": 0.6495187282562256
+    },
+    {
+      "k": 8,
+      "inertia": 36.551048278808594,
+      "silhouette": 0.5500490069389343
+    },
+    {
+      "k": 9,
+      "inertia": 35.685604095458984,
+      "silhouette": 0.5450036525726318
+    },
+    {
+      "k": 10,
+      "inertia": 34.93059539794922,
+      "silhouette": 0.4424789547920227
+    }
+  ],
+  "chosen_k_unsupervised_metrics": {
+    "k": 6,
+    "inertia": 39.5978889465332,
+    "silhouette": 0.7249282002449036
+  },
+  "cluster_to_majority_class": {
+    "0": "leather",
+    "1": "cable",
+    "2": "transistor",
+    "3": "pill",
+    "4": "tile",
+    "5": "bottle"
+  },
+  "confusion_true_rows_cluster_cols": {
+    "columns": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "rows": {
+      "bottle": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        100
+      ],
+      "cable": [
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leather": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pill": [
+        0,
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
+      "tile": [
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      "transistor": [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# Large course data and derived caches are downloaded/extracted locally only.
+data/
+.deps/
+.cache/
+.venv/
+__pycache__/
+*.pyc
+
+# Reproducible LaTeX intermediate files
+report/project/build-course-report/
+report/project/build-course-report-*/
+report/project/build-test/
+report/template/
+report/overleaf_export/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.spl
+*.synctex.gz
+*.toc
+
+# Keep final deliverables and their LaTeX source in version control.
+!deliverables/
+!deliverables/*.pdf
+!deliverables/*.zip
